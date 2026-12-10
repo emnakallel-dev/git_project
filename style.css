@@ -131,6 +131,7 @@ footer {
     padding: 20px;
 }
 
+
 /* Responsive design */
 @media (max-width: 600px) {
     header {
@@ -152,3 +153,91 @@ footer {
         font-size: 28px;
     }
 }
+
+/* Toggle styling */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+/* Hide the checkbox */
+#toggle {
+    display: none;
+}
+
+/* Toggle background */
+.switch {
+    width: 50px;
+    height: 26px;
+    background: #777;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* Toggle circle */
+.switch::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: 0.3s;
+}
+
+/* ON state */
+#toggle:checked + .switch {
+    background: #4caf50;
+}
+
+#toggle:checked + .switch::before {
+    transform: translateX(24px);
+}
+
+/* Dark Mode activated */
+body:has(#toggle:checked) {
+    background-color: #121212;
+    color: white;
+}
+
+/* Header */
+body:has(#toggle:checked) header {
+    background-color: #000;
+}
+
+/* About section */
+body:has(#toggle:checked) .about {
+    background-color: #222;
+    color: white;
+}
+
+/* Services section */
+body:has(#toggle:checked) .services {
+    background-color: #181818;
+    color: white;
+}
+
+/* Service cards */
+body:has(#toggle:checked) .card {
+    background-color: #333;
+    color: white;
+}
+
+/* Contact section */
+body:has(#toggle:checked) .contact {
+    background-color: #222;
+    color: white;
+}
+
+/* Footer */
+body:has(#toggle:checked) footer {
+    background-color: #000;
+}
+
+    
